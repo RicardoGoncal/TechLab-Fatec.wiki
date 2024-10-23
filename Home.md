@@ -5,10 +5,10 @@ Esta Wiki tem o propósito de documentar os passos para cada parte do TechLab.
 A separação dos Workshops se dará da seguinte forma:
 
 1. Execução do Workshop em ambiente local com a ferramenta Kind. 
-  - link: https://github.com/RicardoGoncal/TechLab-Fatec/wiki/Executando-Tech%E2%80%90Lab-com-o-Kind(kubernetes-Local)
+  - Link: https://github.com/RicardoGoncal/TechLab-Fatec/wiki/Executando-Tech%E2%80%90Lab-com-o-Kind(kubernetes-Local)
 
 2. Provisionamento da infraestrutura em nuvem, aplicar gateway e subir a aplicação.
-  - links:
+  - Links:
 
 
 3. Realizar todo o processo via GitHub Actions.
