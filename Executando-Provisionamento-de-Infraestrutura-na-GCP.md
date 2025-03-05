@@ -70,5 +70,64 @@ brew tap hashicorp/tap
 brew install hashicorp/tap/terraform
 ```
 
-## 
+## GCP Cloud
+
+Para esta parte do workshop iremos utilizar como provedor cloud a GCP. Para isso é necessária a criação de uma conta aproveitando
+o seu e-mail `GOOGLE`. Caso já tenha realizado alguma vez o cadastro para utilizar a cloud da GCP, um novo e-mail deve ser criado
+para conseguir utilizar novamente.
+
+### ☁️ O que é o **GCP (Google Cloud Platform)?**  
+
+O **Google Cloud Platform (GCP)** é um conjunto de serviços de computação em nuvem do Google. Ele permite que você armazene dados, crie servidores, use inteligência artificial e muito mais, sem precisar se preocupar com infraestrutura física.  
+
+### 🛠️ **Para que serve?**  
+✅ **Hospedar sites e aplicativos**  
+✅ **Criar servidores na nuvem**  
+✅ **Armazenar bancos de dados e arquivos**  
+✅ **Rodar inteligência artificial e machine learning**  
+✅ **Analisar grandes volumes de dados**  
+
+---
+
+### 📌 Como Criar uma Conta no GCP  
+
+### **1️⃣ Acesse o site do Google Cloud**  
+🔗 [https://cloud.google.com/](https://cloud.google.com/)  
+
+Clique no botão **"Começar gratuitamente"** para criar sua conta.  
+
+---
+
+### **2️⃣ Faça login com sua Conta Google**  
+Se você já tem uma conta do Google (Gmail), basta usá-la. Se não, crie uma nova conta.  
+
+---
+
+### **3️⃣ Preencha suas informações**  
+📌 Insira seus dados pessoais, como nome e país.  
+
+📌 Escolha se deseja uma conta **pessoal** ou **empresarial**.  
+
+---
+
+### **4️⃣ Adicione um método de pagamento**  
+💳 O Google exige um cartão de crédito/débito para evitar fraudes, mas **não cobrará nada nos primeiros 90 dias**.  
+
+💰 **Você ganha $300 de crédito grátis** para testar os serviços!  
+
+---
+
+### **5️⃣ Aceite os Termos e Conclua o Cadastro**  
+📌 Leia e aceite os termos de uso.  
+
+📌 Após a confirmação, você já pode usar o GCP!  
+
+---
+
+### 🚀 O que fazer depois de criar a conta?  
+✅ **Acesse o Console do Google Cloud** ([console.cloud.google.com](https://console.cloud.google.com/))  
+✅ **Crie um novo projeto** para organizar seus recursos  
+✅ **Explore serviços como Compute Engine (máquinas virtuais), Cloud Storage (armazenamento) e BigQuery (análise de dados)**  
+
+Agora você já pode começar a usar o GCP para criar aplicações, armazenar arquivos e muito mais! 🌎☁️  
 
