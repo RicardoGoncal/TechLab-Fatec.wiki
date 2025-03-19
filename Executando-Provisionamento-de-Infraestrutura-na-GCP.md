@@ -131,3 +131,41 @@ Se você já tem uma conta do Google (Gmail), basta usá-la. Se não, crie uma n
 
 Agora você já pode começar a usar o GCP para criar aplicações, armazenar arquivos e muito mais! 🌎☁️  
 
+
+## Criação da Infraestrutura 
+
+Após a instalação do 'Terraform' e a criação da conta na 'GCP', vamos criar a o deployment da infraestrutura em ambiente Cloud.
+No conjunto de pastas, temos uma pasta chamada de infraestrutura, onde se encontram os códigos terraform para os seguintes recursos:
+
+- VPC: Virtual Private Cloud
+- Bucket: Storage File
+- GKE: Google Kubernetes Engine
+
+### Explicando a função dos recursos
+
+📌 VPC: rede virtual criada para os recursos computacionais interagirem dentro da Cloud. 
+📌 Bucket: local onde podemos armazenar arquivos, neste caso, iremos guardar o arquivo de estado do Terraform
+📌 GKE: nome dado ao recurso do Cluster Kubernetes na GCP.
+
+
+### Aplicando os códigos
+
+1. Primeiro vamos criar o Bucket que irá armazenar o estado Terraform de cada recurso criado;
+2. Criação de uma VPC simples para alocar os endereços do nosso Cluster Kubernetes (o cluster depende da rede);
+3. Criação do Cluster Kubernetes na Cloud.
+
+### Comandos Terraform
+
+📌 'terraform init': comando para inicializar o backend (terraform estate) carregando as informações de módulos, providers e outras
+Configurações;
+📌 'terraform plan': comando que faz uma simulação do que será aplicado. Exibe o que será feito, alterado ou removido, mas não aplica
+a ação; 
+📌 'terraform apply': comando que realmente faz a aplicação dos recursos.
+📌 'terraform destroy': destroy tudo que foi criado. Um comando perigoso!!!!!!
+
+
+**OBS**: o que for feito via 'Terraform' deve ser feito via 'Terraform', não importa se será uma modificação, um acréscimo ou uma
+destruição de recursos.
+
+
+
