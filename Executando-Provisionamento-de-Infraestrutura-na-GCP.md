@@ -1,153 +1,175 @@
-# O que é GitHub Actions?
+# Provisionamento de Infraestrutura em um provedor Cloud
 
-O GitHub Actions é uma ferramenta de automação dentro do GitHub que permite criar fluxos de trabalho para compilar, testar e implantar código automaticamente. Com ele, você pode configurar CI/CD (Integração Contínua e Entrega Contínua) de forma simples, usando YAML.
-
-## Como funciona?
-
-Os fluxos de trabalho no GitHub Actions são definidos dentro do repositório do GitHub, dentro da pasta `.github/workflows/`. Cada fluxo de trabalho é composto por:
-
-- **Eventos**: O que aciona a automação (ex: um push, um pull request, ou até um agendamento).
-- **Jobs**: Conjuntos de passos que serão executados.
-- **Steps**: Cada comando ou ação dentro do job.
-- **Actions**: Tarefas pré-definidas que podem ser reutilizadas.
-
-## Exemplo básico
-
-Aqui está um exemplo simples de um fluxo de trabalho que roda testes sempre que houver um push:
-
-```yaml
-name: Testes Automatizados
-
-on: [push]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Clonar o repositório
-        uses: actions/checkout@v3
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 16
-
-      - name: Instalar dependências
-        run: npm install
-
-      - name: Rodar testes
-        run: npm test
-```
-
-# Vantagens do GitHub Actions
-
-✅ **Totalmente integrado ao GitHub**  
-✅ **Suporte a múltiplos ambientes** (Linux, Windows, macOS)  
-✅ **Reutilização de Actions da comunidade**  
-✅ **Gratuito para repositórios públicos**  
+Esta seção tem como objetivo demonstrar como efetuar o provisionamento de recursos em um provedor Cloud.
+A ferramenta utilizada será o Terraform, a qual utiliza a linguagem HCL e uma estrutra em YAML para
+escrever os templates.
 
 
+## 🌍 O que é Terraform?
 
-# Instalando o GitHub Actions Agent em um Cluster Kubernetes
+Terraform é uma ferramenta de **infraestrutura como código (IaC)** usada para criar, gerenciar e automatizar servidores, redes, bancos de dados e outros recursos de TI na nuvem.
 
-Aqui estão os passos para instalar o agente do GitHub Actions em um cluster Kubernetes, incluindo a instalação do Cert Manager, que é necessário para a configuração de certificados TLS.
+### 🛠 Como funciona?
+1. **Você escreve código** 📜 → Define os recursos que precisa (exemplo: uma máquina virtual na AWS).  
+2. **O Terraform lê e aplica** 🚀 → Ele cria ou modifica os recursos automaticamente.  
+3. **Mantém tudo organizado** 🗂 → Se precisar mudar algo, basta atualizar o código e rodar o Terraform de novo.  
 
-## Passo 1: Instalar o Cert Manager
+### 🔥 Por que usar Terraform?
+✅ **Automatiza** a criação da infraestrutura  
+✅ **Evita erros manuais** e facilita o gerenciamento  
+✅ **Funciona com várias nuvens** (AWS, GCP, Azure, etc.)  
+✅ **Fácil de versionar** (assim como código de software)  
 
-O Cert Manager é uma ferramenta que gerencia certificados TLS no Kubernetes. Para instalá-lo, siga os passos abaixo:
+### 🏗 Exemplo simples de código Terraform
+```hcl
+provider "aws" {
+  region = "us-east-1"
+}
 
-### 1.1 Instalar o CRD do Cert Manager
+resource "aws_instance" "meu_servidor" {
+  ami           = "ami-12345678"
+  instance_type = "t2.micro"
+}
 
-Primeiro, precisamos instalar as Custom Resource Definitions (CRDs) do Cert Manager. Use o seguinte comando para aplicar o CRD:
+## 🚀 Como Instalar o Terraform  
 
-```bash
-kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.14.2/cert-manager.crds.yaml
-```
-
-### 1.2 Instalar o Cert Manager
-
-Agora, vamos instalar o Cert Manager usando o Helm. Execute o comando abaixo para fazer isso:
-
-```bash
-helm install cert-manager jetstack/cert-manager --namespace cert-manager --create-namespace --version v1.14.2
-```
-
-Este comando instala o Cert Manager no namespace cert-manager e cria esse namespace caso ele ainda não exista.
-
-## Passo 2: Criar Token Github Actions
-
-### 🔐 Como Criar um Token Classic no GitHub
-
-Este passo a passo simples vai te ajudar a gerar um **Personal Access Token (Classic)** no GitHub.
-
-### ✅ Passo a Passo
-
-1. Acesse seu GitHub e vá para:
-   👉 [https://github.com/settings/tokens](https://github.com/settings/tokens)
-
-2. Clique na aba **"Tokens (classic)"**
-
-3. Clique no botão **"Generate new token"**  
-   → Em seguida, selecione **"Generate new token (classic)"**
-
-4. Preencha as informações:
-   - **Note**: dê um nome para identificar o token (ex: "Token para CLI")
-   - **Expiration**: escolha por quanto tempo o token será válido
-   - **Scopes**: marque as permissões que o token precisa (ex: `repo` para acesso aos repositórios)
-
-5. Clique em **"Generate token"** ao final da página
-
-6. ⚠️ **Copie o token gerado e guarde com segurança**  
-   Você **não poderá ver ele novamente** depois de sair da página.
+Terraform é uma ferramenta de linha de comando usada para gerenciar infraestrutura como código. Aqui está um guia passo a passo para instalar no **Windows**, **Linux (Ubuntu)** e **MacOS**.  
 
 ---
 
-> Agora você pode usar esse token como senha ao clonar, puxar ou empurrar (push) código via HTTPS.
+### 🏗 1️⃣ Verificar a Versão mais Recente  
+Antes de instalar, verifique a versão mais recente no site oficial:  
+🔗 [https://developer.hashicorp.com/terraform/downloads](https://developer.hashicorp.com/terraform/downloads)  
+
+---
+
+## 🖥️ 2️⃣ Instalação por Sistema Operacional  
+
+## 🏠 **Windows**  
+
+### 📌 Método: Usando **Chocolatey**  
+Se você usa **Chocolatey**, rode este comando no **PowerShell** (como administrador):  
+```powershell
+choco install terraform
+
+## 🐧 **Linux (Ubuntu)**
+
+### 📌 Método: Usando **APT**
+
+sudo apt update && sudo apt install -y gnupg software-properties-common
+wget -O- https://apt.releases.hashicorp.com/gpg | sudo tee /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update && sudo apt install terraform
+
+## 🍏 **MacOS**
+
+### 📌 Método: Usando Homebrew (Recomendado)
 
 
-## Passo 3: Instalar o GitHub Actions Controller
-
-Agora que o Cert Manager está instalado, vamos instalar o agente do GitHub Actions no Kubernetes. Para isso, usamos o Helm para instalar o GitHub Actions Controller.
-
-### 3.1 Instalar o GitHub Actions Controller
-
-Com a criação do Token no passo acima, antes de dar prosseguimento no comando abaixo, precisamos acrescentar o Token em um campo especifico em um arquivo chamado `values.yaml`. Esse arquivo se encontra na pasta sinalizada na imagem abaixo.
-
-![alt text](image.png)
-
-
-Execute o seguinte comando para instalar o GitHub Actions Controller no seu cluster Kubernetes:
-
-```bash
-helm upgrade --install --namespace actions-runner-system --create-namespace actions-runner-controller actions-runner-controller/actions-runner-controller -f ./values.yaml
+brew tap hashicorp/tap
+brew install hashicorp/tap/terraform
 ```
 
-Esse comando fará o download e a instalação do GitHub Actions Controller no namespace actions-runner-system. Ele também cria o namespace se necessário.
+## GCP Cloud
 
-### 3.2 Instalar o agente no cluster
+Para esta parte do workshop iremos utilizar como provedor cloud a GCP. Para isso é necessária a criação de uma conta aproveitando
+o seu e-mail `GOOGLE`. Caso já tenha realizado alguma vez o cadastro para utilizar a cloud da GCP, um novo e-mail deve ser criado
+para conseguir utilizar novamente.
 
-Após a instação do controller do Github Actions, precisamos fazer o deployment do agente(runner) e dar as devidas permissões para ele. 
+### ☁️ O que é o **GCP (Google Cloud Platform)?**  
 
-Na imagem de exemplo dada acima pode-se ver 2 arquivos, `runnerdeployment.yaml` e `clusterrolebinding.yaml`. Eles são arquivos que vão utilizar comandos kubernetes para serem instalados.
+O **Google Cloud Platform (GCP)** é um conjunto de serviços de computação em nuvem do Google. Ele permite que você armazene dados, crie servidores, use inteligência artificial e muito mais, sem precisar se preocupar com infraestrutura física.  
 
-```bash
-comando: kubectl apply -f (caminho do arquivo)
-```
+### 🛠️ **Para que serve?**  
+✅ **Hospedar sites e aplicativos**  
+✅ **Criar servidores na nuvem**  
+✅ **Armazenar bancos de dados e arquivos**  
+✅ **Rodar inteligência artificial e machine learning**  
+✅ **Analisar grandes volumes de dados**  
 
-**Obs: Se atentem ao namespace ao executar o processo, ele é o mesmo do actions-runner-controller**
+---
 
-## Passo 4: Workflows Github Actions
+### 📌 Como Criar uma Conta no GCP  
 
-### 📄 O que é um Workflow?
+### **1️⃣ Acesse o site do Google Cloud**  
+🔗 [https://cloud.google.com/](https://cloud.google.com/)  
 
-Um **workflow** é um arquivo YAML que define **o que deve ser feito, quando e como**.
+Clique no botão **"Começar gratuitamente"** para criar sua conta.  
 
-Ele fica na pasta `.github/workflows/` do seu repositório.
+---
 
-![alt text](image-1.png)
+### **2️⃣ Faça login com sua Conta Google**  
+Se você já tem uma conta do Google (Gmail), basta usá-la. Se não, crie uma nova conta.  
 
-Para o nosso processo, a pipeline será executada de forma manual e irá fazer um pequeno processo de construção de imagem docker e depois o deploy da aplicação no ambiente Cloud.
+---
 
-Nos arquivos de pipeline do Github Action algumas `Secrets` são utilizadas. Estas `Secrets` são aramzenadas na plataforma do Github e irei fazer o processo de adição durante a apresentação, mas segue uma imagem de onde elas ficam armazenadas.
+### **3️⃣ Preencha suas informações**  
+📌 Insira seus dados pessoais, como nome e país.  
 
-![alt text](image-2.png)
+📌 Escolha se deseja uma conta **pessoal** ou **empresarial**.  
+
+---
+
+### **4️⃣ Adicione um método de pagamento**  
+💳 O Google exige um cartão de crédito/débito para evitar fraudes, mas **não cobrará nada nos primeiros 90 dias**.  
+
+💰 **Você ganha $300 de crédito grátis** para testar os serviços!  
+
+---
+
+### **5️⃣ Aceite os Termos e Conclua o Cadastro**  
+📌 Leia e aceite os termos de uso.  
+
+📌 Após a confirmação, você já pode usar o GCP!  
+
+---
+
+### 🚀 O que fazer depois de criar a conta?  
+✅ **Acesse o Console do Google Cloud** ([console.cloud.google.com](https://console.cloud.google.com/))  
+✅ **Crie um novo projeto** para organizar seus recursos  
+✅ **Explore serviços como Compute Engine (máquinas virtuais), Cloud Storage (armazenamento) e BigQuery (análise de dados)**  
+
+Agora você já pode começar a usar o GCP para criar aplicações, armazenar arquivos e muito mais! 🌎☁️  
+
+
+## Criação da Infraestrutura 
+
+Após a instalação do 'Terraform' e a criação da conta na 'GCP', vamos criar a o deployment da infraestrutura em ambiente Cloud.
+No conjunto de pastas, temos uma pasta chamada de infraestrutura, onde se encontram os códigos terraform para os seguintes recursos:
+
+- VPC: Virtual Private Cloud
+- Bucket: Storage File
+- GKE: Google Kubernetes Engine
+
+### Explicando a função dos recursos
+
+📌 VPC: rede virtual criada para os recursos computacionais interagirem dentro da Cloud. 
+
+📌 Bucket: local onde podemos armazenar arquivos, neste caso, iremos guardar o arquivo de estado do Terraform
+
+📌 GKE: nome dado ao recurso do Cluster Kubernetes na GCP.
+
+
+### Aplicando os códigos
+
+1. Primeiro vamos criar o Bucket que irá armazenar o estado Terraform de cada recurso criado;
+2. Criação de uma VPC simples para alocar os endereços do nosso Cluster Kubernetes (o cluster depende da rede);
+3. Criação do Cluster Kubernetes na Cloud.
+
+<img width="640" alt="image" src="https://github.com/user-attachments/assets/9fd8b8f7-b04a-4f44-bebb-1105cf85f4a4" />
+
+### Comandos Terraform
+
+📌 'terraform init': comando para inicializar o backend (terraform estate) carregando as informações de módulos, providers e outras
+Configurações;
+
+📌 'terraform plan': comando que faz uma simulação do que será aplicado. Exibe o que será feito, alterado ou removido, mas não aplica
+a ação; 
+
+📌 'terraform apply': comando que realmente faz a aplicação dos recursos.
+
+📌 'terraform destroy': destroy tudo que foi criado. Um comando perigoso!!!!!!
+
+
+**OBS**: o que for feito via 'Terraform' deve ser feito via 'Terraform', não importa se será uma modificação, um acréscimo ou uma
+destruição de recursos.
