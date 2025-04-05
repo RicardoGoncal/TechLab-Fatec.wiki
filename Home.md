@@ -10,8 +10,8 @@ A separação dos Workshops se dará da seguinte forma:
 2. Provisionamento da infraestrutura em nuvem e aplicar gateway.
   - Link: https://github.com/RicardoGoncal/TechLab-Fatec/wiki/Executando-Provisionamento-de-Infraestrutura-na-GCP
 
-3. Realizar todo o processo via GitHub Actions.
-  - Link: 
+3. Pipeline com GitHub Actions.
+  - Link: https://github.com/RicardoGoncal/TechLab-Fatec/wiki/Pipeline-com-Github-Actions
 
 **OBS**: Se o tempo colaborar, talvez de para incrementar algumas ferramentas para análise de métricas da aplicação.
 
