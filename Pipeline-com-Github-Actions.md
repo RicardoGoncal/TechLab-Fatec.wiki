@@ -74,11 +74,47 @@ helm install cert-manager jetstack/cert-manager --namespace cert-manager --creat
 
 Este comando instala o Cert Manager no namespace cert-manager e cria esse namespace caso ele ainda não exista.
 
-## Passo 2: Instalar o GitHub Actions Controller
+## Passo 2: Criar Token Github Actions
+
+### 🔐 Como Criar um Token Classic no GitHub
+
+Este passo a passo simples vai te ajudar a gerar um **Personal Access Token (Classic)** no GitHub.
+
+### ✅ Passo a Passo
+
+1. Acesse seu GitHub e vá para:
+   👉 [https://github.com/settings/tokens](https://github.com/settings/tokens)
+
+2. Clique na aba **"Tokens (classic)"**
+
+3. Clique no botão **"Generate new token"**  
+   → Em seguida, selecione **"Generate new token (classic)"**
+
+4. Preencha as informações:
+   - **Note**: dê um nome para identificar o token (ex: "Token para CLI")
+   - **Expiration**: escolha por quanto tempo o token será válido
+   - **Scopes**: marque as permissões que o token precisa (ex: `repo` para acesso aos repositórios)
+
+5. Clique em **"Generate token"** ao final da página
+
+6. ⚠️ **Copie o token gerado e guarde com segurança**  
+   Você **não poderá ver ele novamente** depois de sair da página.
+
+---
+
+> Agora você pode usar esse token como senha ao clonar, puxar ou empurrar (push) código via HTTPS.
+
+
+## Passo 3: Instalar o GitHub Actions Controller
 
 Agora que o Cert Manager está instalado, vamos instalar o agente do GitHub Actions no Kubernetes. Para isso, usamos o Helm para instalar o GitHub Actions Controller.
 
-### 2.1 Instalar o GitHub Actions Controller
+### 3.1 Instalar o GitHub Actions Controller
+
+Com a criação do Token no passo acima, antes de dar prosseguimento no comando abaixo, precisamos acrescentar o Token em um campo especifico em um arquivo chamado `values.yaml`. Esse arquivo se encontra na pasta sinalizada na imagem abaixo.
+
+![alt text](image.png)
+
 
 Execute o seguinte comando para instalar o GitHub Actions Controller no seu cluster Kubernetes:
 
@@ -87,3 +123,31 @@ helm upgrade --install --namespace actions-runner-system --create-namespace acti
 ```
 
 Esse comando fará o download e a instalação do GitHub Actions Controller no namespace actions-runner-system. Ele também cria o namespace se necessário.
+
+### 3.2 Instalar o agente no cluster
+
+Após a instação do controller do Github Actions, precisamos fazer o deployment do agente(runner) e dar as devidas permissões para ele. 
+
+Na imagem de exemplo dada acima pode-se ver 2 arquivos, `runnerdeployment.yaml` e `clusterrolebinding.yaml`. Eles são arquivos que vão utilizar comandos kubernetes para serem instalados.
+
+```bash
+comando: kubectl apply -f (caminho do arquivo)
+```
+
+**Obs: Se atentem ao namespace ao executar o processo, ele é o mesmo do actions-runner-controller**
+
+## Passo 4: Workflows Github Actions
+
+### 📄 O que é um Workflow?
+
+Um **workflow** é um arquivo YAML que define **o que deve ser feito, quando e como**.
+
+Ele fica na pasta `.github/workflows/` do seu repositório.
+
+<img width="368" alt="image" src="https://github.com/user-attachments/assets/5b387909-2028-42e4-82d7-f62f3d265140" />
+
+Para o nosso processo, a pipeline será executada de forma manual e irá fazer um pequeno processo de construção de imagem docker e depois o deploy da aplicação no ambiente Cloud.
+
+Nos arquivos de pipeline do Github Action algumas `Secrets` são utilizadas. Estas `Secrets` são aramzenadas na plataforma do Github e irei fazer o processo de adição durante a apresentação, mas segue uma imagem de onde elas ficam armazenadas.
+
+<img width="373" alt="image" src="https://github.com/user-attachments/assets/c648aa2a-bbb0-4c90-9532-4dbbc5a80839" />
