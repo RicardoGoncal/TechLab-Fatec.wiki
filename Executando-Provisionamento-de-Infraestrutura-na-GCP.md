@@ -173,3 +173,14 @@ a ação;
 
 **OBS**: o que for feito via 'Terraform' deve ser feito via 'Terraform', não importa se será uma modificação, um acréscimo ou uma
 destruição de recursos.
+
+## Configuração do ApiGateway para mapeamento das rotas
+
+Para a configuração do ApiGateway vamos utilizar o tutorial abaixo. Ele está bem organizado e explicado.
+
+Tutorial: https://linuxtips.io/descomplicando-gateway-api-no-kubernetes/
+
+A ideia é ter um ApiGateway para ter uma configuração do tráfego de rede. Não é para ser muito complexo introduzindo
+muita coisa, mas sim mostrar o mapeamento de rotas dos serviços.
+
+Dentro do repositório já temos os arquivos de configuração para o ApiGateway e vamos fazer o processo através deles.
