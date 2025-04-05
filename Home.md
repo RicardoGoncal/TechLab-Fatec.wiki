@@ -13,8 +13,3 @@ A separação dos Workshops se dará da seguinte forma:
 3. Pipeline com GitHub Actions.
   - Link: https://github.com/RicardoGoncal/TechLab-Fatec/wiki/Pipeline-com-Github-Actions
 
-**OBS**: Se o tempo colaborar, talvez de para incrementar algumas ferramentas para análise de métricas da aplicação.
-
-
-
-
