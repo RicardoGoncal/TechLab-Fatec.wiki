@@ -184,3 +184,5 @@ A ideia é ter um ApiGateway para ter uma configuração do tráfego de rede. N�
 muita coisa, mas sim mostrar o mapeamento de rotas dos serviços.
 
 Dentro do repositório já temos os arquivos de configuração para o ApiGateway e vamos fazer o processo através deles.
+
+<img width="759" alt="image" src="https://github.com/user-attachments/assets/31d1fbe9-8a6c-4069-a8f3-dd44416195a2" />
